@@ -85,9 +85,23 @@ tests/e2e/               Playwright (+ axe-core)
 qa/                      plano, histórico, bugs, cobertura, relatório final, evidências
 ```
 
-## Publicação privada (somente mediante aprovação)
+## Prévia publicada (GitHub Pages)
 
-**Nada foi publicado.** Não há domínio comprado nem deploy. Se a CAVAX aprovar uma prévia online para
+Publicada a pedido em 2026-12-06: **https://vinicios2j.github.io/fort-rental-demo/**
+(repositório: https://github.com/Vinicios2j/fort-rental-demo, branch `gh-pages`).
+
+- O link é **público**: qualquer pessoa com a URL acessa. A página tem `noindex,nofollow`, mas o
+  `robots.txt` só vale na raiz do domínio, então em `/fort-rental-demo/` ele não tem efeito.
+- Atualizar a prévia:
+  ```bash
+  npm run build:pages && touch dist/.nojekyll
+  # publicar o conteúdo de dist/ na branch gh-pages (ex.: npx gh-pages -d dist --dotfiles)
+  ```
+- Tirar do ar: Settings → Pages → desativar (ou `gh api -X DELETE repos/Vinicios2j/fort-rental-demo/pages`).
+
+## Publicação protegida (alternativa, mediante aprovação)
+
+Não há domínio comprado. Se a CAVAX aprovar uma prévia online para
 mostrar ao cliente, a recomendação é um link **protegido**:
 
 1. `npm run build`; o conteúdo estático fica em `dist/`.

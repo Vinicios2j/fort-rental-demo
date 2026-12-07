@@ -20,3 +20,8 @@
   - menu mobile pulado em 1440px (menu não existe nessa largura);
   - teste de teclado físico pulado em 390px.
 - **Rodada 3 (segurança, regressão, build):** suíte completa reexecutada após a última correção (mesmos 70/70); `npm audit` 0; checagens de rastreadores e noindex OK.
+
+## Publicação no GitHub Pages, 2026-12-06
+- `base` do Vite condicionado a `GH_PAGES` (`/fort-rental-demo/`); build local continua na raiz.
+- Regressão local depois da mudança: build OK, Vitest 12/12, Playwright 70 aprovados e 2 pulados por desenho.
+- Verificação da URL publicada (`tests/visual/remote-check.mjs`) em 390/768/1440: h1 correto, `noindex,nofollow` presente, fonte carregada, nenhum recurso com 4xx/5xx, console sem erros, overflow 0, nenhum link wa.me ativo (WhatsApp segue desativado). Capturas `qa/evidence/pages-*.png`.
